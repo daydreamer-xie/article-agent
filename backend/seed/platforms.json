@@ -1,0 +1,256 @@
+[
+  {
+    "key": "wechat_mp",
+    "name": "微信公众号",
+    "category": "图文",
+    "icon": "微",
+    "color": "#07c160",
+    "sort": 10,
+    "login_url": "https://mp.weixin.qq.com/",
+    "editor_url": "https://mp.weixin.qq.com/",
+    "notes": "需先在浏览器中扫码登录订阅号/服务号后台。正文为富文本，外链会被过滤，标题上限 64 字。",
+    "rules": {
+      "title_min": 5,
+      "title_max": 64,
+      "summary_max": 120,
+      "body_max_chars": 20000,
+      "max_images": 20,
+      "min_images": 0,
+      "tags_min": 0,
+      "tags_max": 0,
+      "strip_external_links": true,
+      "allow_html": true,
+      "heading_map": {"h1": "h2", "h4": "h3", "h5": "h3", "h6": "h3"},
+      "style_hint": "公众号读者习惯移动端短段落，每段不超过 4 行；开头 2 句内点明价值；小标题清晰；结尾可引导在看/留言。避免大段密集文字。",
+      "notes": ["正文不支持外部超链接", "封面图建议 2.35:1", "原创声明需在后台勾选"],
+      "login_check": {
+        "success_url_contains": ["token="],
+        "success_selectors": [],
+        "fail_url_contains": ["/cgi-bin/login", "passport"],
+        "fail_selectors": [".login__type__container", ".login__type__container__scan__qrcode"]
+      }
+    },
+    "steps": [
+      {"action": "goto", "url": "https://mp.weixin.qq.com/", "name": "打开公众号后台"},
+      {"action": "wait_selector", "selector": ".weui-desktop-account__thumb || .new-creation__menu || .weui-desktop-layout__extra", "timeout": 120000, "name": "等待扫码登录"},
+      {"action": "click", "text": "图文消息", "optional": true, "name": "新建图文"},
+      {"action": "sleep", "ms": 2500},
+      {"action": "wait_selector", "selector": "#title || .ww_editor_title", "timeout": 30000, "name": "等待编辑器"},
+      {"action": "fill", "selector": "#title || .ww_editor_title", "value": "{{title}}"},
+      {"action": "set_html", "selector": "#ueditor_0", "frame": true, "value": "{{body_html}}", "optional": true},
+      {"action": "set_html", "selector": ".edui-body-container", "frame": true, "value": "{{body_html}}", "optional": true},
+      {"action": "upload", "selector": "input[type=file]", "value": "{{images}}", "optional": true},
+      {"action": "sleep", "ms": 3000},
+      {"action": "click", "text": "发表", "optional": true, "name": "发表"},
+      {"action": "sleep", "ms": 2000}
+    ]
+  },
+  {
+    "key": "toutiao",
+    "name": "今日头条",
+    "category": "图文",
+    "icon": "头",
+    "color": "#f04142",
+    "sort": 20,
+    "login_url": "https://mp.toutiao.com/",
+    "editor_url": "https://mp.toutiao.com/profile_v4/graphic/publish",
+    "notes": "头条号后台创作页。标题建议 5-30 字，正文最多 5 万字，发布前需选择封面与分类。",
+    "rules": {
+      "title_min": 5,
+      "title_max": 30,
+      "summary_max": 0,
+      "body_max_chars": 50000,
+      "max_images": 20,
+      "min_images": 1,
+      "tags_min": 3,
+      "tags_max": 5,
+      "strip_external_links": true,
+      "allow_html": true,
+      "heading_map": {"h1": "h2"},
+      "style_hint": "头条用户偏好强信息密度与故事化开头，前 3 行决定点击；多用短句、数据、案例；避免学术腔。",
+      "notes": ["发布前需选择 3-5 个标签", "建议上传封面图", "标题避免夸张绝对化用语"],
+      "login_check": {
+        "success_url_contains": ["/profile_v4/"],
+        "success_selectors": [],
+        "fail_url_contains": ["/auth/page/login", "sso.toutiao.com", "passport"],
+        "fail_selectors": [".web-login-scan-code", ".qrcode-img"]
+      }
+    },
+    "steps": [
+      {"action": "goto", "url": "https://mp.toutiao.com/profile_v4/graphic/publish", "name": "打开发布页"},
+      {"action": "wait_selector", "selector": "textarea[placeholder*='标题'] || .article-title textarea || .byte-input__textarea", "timeout": 120000, "name": "等待登录与编辑器"},
+      {"action": "fill", "selector": "textarea[placeholder*='标题'] || .article-title textarea", "value": "{{title}}"},
+      {"action": "set_html", "selector": ".ProseMirror || .ql-editor || .syl-editor", "value": "{{body_html}}", "optional": true},
+      {"action": "upload", "selector": "input[type=file]", "value": "{{images}}", "optional": true},
+      {"action": "sleep", "ms": 3000},
+      {"action": "click", "text": "预览并发布", "optional": true, "name": "预览并发布"},
+      {"action": "sleep", "ms": 1500},
+      {"action": "click", "text": "确认发布", "optional": true, "name": "确认发布"}
+    ]
+  },
+  {
+    "key": "baijiahao",
+    "name": "百家号",
+    "category": "图文",
+    "icon": "百",
+    "color": "#2932e1",
+    "sort": 30,
+    "login_url": "https://baijiahao.baidu.com/",
+    "editor_url": "https://baijiahao.baidu.com/builder/rc/edit?type=news",
+    "notes": "百度百家号。标题 8-40 字，摘要上限 100 字，至少 1 张配图更易过审。",
+    "rules": {
+      "title_min": 8,
+      "title_max": 40,
+      "summary_max": 100,
+      "body_max_chars": 30000,
+      "max_images": 20,
+      "min_images": 1,
+      "tags_min": 1,
+      "tags_max": 3,
+      "strip_external_links": true,
+      "allow_html": true,
+      "heading_map": {"h1": "h2"},
+      "style_hint": "百家号偏好资讯化、结构清晰的稿件：导语概述事件，正文分点展开，结尾给出结论或建议。",
+      "notes": ["需填写摘要", "至少 1 张图片", "避免绝对化与医疗金融违规表述"],
+      "login_check": {
+        "success_url_contains": ["/builder/rc/"],
+        "success_selectors": [],
+        "fail_url_contains": ["/builder/theme/plogin", "passport.baidu.com", "/login"],
+        "fail_selectors": [".pass-login", ".qrcode-img"]
+      }
+    },
+    "steps": [
+      {"action": "goto", "url": "https://baijiahao.baidu.com/builder/rc/edit?type=news", "name": "打开编辑器"},
+      {"action": "wait_selector", "selector": "textarea[placeholder*='标题'] || input[placeholder*='标题'] || .cheetah-input", "timeout": 120000, "name": "等待登录"},
+      {"action": "fill", "selector": "textarea[placeholder*='标题'] || input[placeholder*='标题']", "value": "{{title}}"},
+      {"action": "set_html", "selector": "#ueditor_0", "frame": true, "value": "{{body_html}}", "optional": true},
+      {"action": "set_html", "selector": ".edui-body-container", "frame": true, "value": "{{body_html}}", "optional": true},
+      {"action": "upload", "selector": "input[type=file]", "value": "{{images}}", "optional": true},
+      {"action": "sleep", "ms": 2500},
+      {"action": "click", "text": "发布", "optional": true, "name": "发布"}
+    ]
+  },
+  {
+    "key": "sohu",
+    "name": "搜狐号",
+    "category": "图文",
+    "icon": "搜",
+    "color": "#ff6a00",
+    "sort": 40,
+    "login_url": "https://mp.sohu.com/",
+    "editor_url": "https://mp.sohu.com/mpfe/v4/contentManagement/news/addarticle",
+    "notes": "搜狐号后台。标题上限 64 字，需选择分类，正文支持富文本。",
+    "rules": {
+      "title_min": 5,
+      "title_max": 64,
+      "summary_max": 0,
+      "body_max_chars": 30000,
+      "max_images": 20,
+      "min_images": 0,
+      "tags_min": 1,
+      "tags_max": 3,
+      "strip_external_links": true,
+      "allow_html": true,
+      "heading_map": {"h1": "h2"},
+      "style_hint": "搜狐号读者偏大众化，语言通俗，多用小标题分段，避免过长段落。",
+      "notes": ["发布前选择频道分类", "标题避免特殊符号堆砌"],
+      "login_check": {
+        "success_url_contains": ["/mpfe/v4/", "/mpfe/v3/main"],
+        "success_selectors": [],
+        "fail_url_contains": ["/login", "passport.sohu.com"],
+        "fail_selectors": [".login-qrcode", ".qrcode-img"]
+      }
+    },
+    "steps": [
+      {"action": "goto", "url": "https://mp.sohu.com/mpfe/v4/contentManagement/news/addarticle", "name": "打开编辑器"},
+      {"action": "wait_selector", "selector": "input[placeholder*='标题'] || textarea[placeholder*='标题']", "timeout": 120000, "name": "等待登录"},
+      {"action": "fill", "selector": "input[placeholder*='标题'] || textarea[placeholder*='标题']", "value": "{{title}}"},
+      {"action": "set_html", "selector": ".ql-editor || .ProseMirror", "value": "{{body_html}}", "optional": true},
+      {"action": "upload", "selector": "input[type=file]", "value": "{{images}}", "optional": true},
+      {"action": "sleep", "ms": 2500},
+      {"action": "click", "text": "发布", "optional": true, "name": "发布"}
+    ]
+  },
+  {
+    "key": "zhihu",
+    "name": "知乎",
+    "category": "图文",
+    "icon": "知",
+    "color": "#0084ff",
+    "sort": 50,
+    "login_url": "https://www.zhihu.com/",
+    "editor_url": "https://zhuanlan.zhihu.com/write",
+    "notes": "知乎专栏编辑器基于 Draft.js，采用剪贴板粘贴方式写入正文，稳定性高于直接注入。",
+    "rules": {
+      "title_min": 5,
+      "title_max": 100,
+      "summary_max": 0,
+      "body_max_chars": 40000,
+      "max_images": 30,
+      "min_images": 0,
+      "tags_min": 1,
+      "tags_max": 5,
+      "strip_external_links": false,
+      "allow_html": true,
+      "heading_map": {"h1": "h2"},
+      "style_hint": "知乎重逻辑与论证：先给结论，再分点论证，允许引用数据与来源；避免营销口吻和空泛抒情。",
+      "notes": ["发布时需选择话题", "正文可保留外部链接"],
+      "login_check": {
+        "success_url_contains": ["zhuanlan.zhihu.com/write"],
+        "success_selectors": [],
+        "fail_url_contains": ["/signin", "/login"],
+        "fail_selectors": [".SignFlow-qrcode", ".qrcode-img"]
+      }
+    },
+    "steps": [
+      {"action": "goto", "url": "https://zhuanlan.zhihu.com/write", "name": "打开专栏编辑器"},
+      {"action": "wait_selector", "selector": "textarea[placeholder*='标题'] || .WriteIndex-titleInput textarea || .DraftEditor-root", "timeout": 120000, "name": "等待登录"},
+      {"action": "fill", "selector": "textarea[placeholder*='标题'] || .WriteIndex-titleInput textarea", "value": "{{title}}"},
+      {"action": "paste_html", "selector": ".public-DraftEditor-content || .DraftEditor-root", "value": "{{body_html}}", "optional": true},
+      {"action": "upload", "selector": "input[type=file]", "value": "{{images}}", "optional": true},
+      {"action": "sleep", "ms": 2500},
+      {"action": "click", "text": "发布", "optional": true, "name": "发布"}
+    ]
+  },
+  {
+    "key": "netease",
+    "name": "网易号",
+    "category": "图文",
+    "icon": "网",
+    "color": "#d33a31",
+    "sort": 60,
+    "login_url": "https://mp.163.com/",
+    "editor_url": "https://mp.163.com/article/edit",
+    "notes": "网易号后台。标题建议 10-30 字，需上传封面。",
+    "rules": {
+      "title_min": 8,
+      "title_max": 30,
+      "summary_max": 120,
+      "body_max_chars": 30000,
+      "max_images": 20,
+      "min_images": 1,
+      "tags_min": 1,
+      "tags_max": 3,
+      "strip_external_links": true,
+      "allow_html": true,
+      "heading_map": {"h1": "h2"},
+      "style_hint": "网易号偏好资讯与观点结合，标题直给信息点，正文层次分明。",
+      "notes": ["需上传封面", "发布前选择分类"],
+      "login_check": {
+        "success_url_contains": ["mp.163.com/article", "mp.163.com/index"],
+        "success_selectors": [],
+        "fail_url_contains": ["/login", "dl.reg.163.com"],
+        "fail_selectors": [".login-qrcode", ".qrcode-img"]
+      }
+    },
+    "steps": [
+      {"action": "goto", "url": "https://mp.163.com/article/edit", "name": "打开编辑器"},
+      {"action": "wait_selector", "selector": "textarea[placeholder*='标题'] || input[placeholder*='标题']", "timeout": 120000, "name": "等待登录"},
+      {"action": "fill", "selector": "textarea[placeholder*='标题'] || input[placeholder*='标题']", "value": "{{title}}"},
+      {"action": "set_html", "selector": ".ql-editor || .ProseMirror || #ueditor_0", "value": "{{body_html}}", "optional": true},
+      {"action": "upload", "selector": "input[type=file]", "value": "{{images}}", "optional": true},
+      {"action": "sleep", "ms": 2500},
+      {"action": "click", "text": "发布", "optional": true, "name": "发布"}
+    ]
+  }
+]

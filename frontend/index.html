@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文澜 · 多平台内容发布工作台</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">文</div>
+        <div class="brand-text">
+          <strong>文澜</strong>
+          <span>多平台发布工作台</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <a href="#/dashboard" data-route="dashboard"><span class="ico">◧</span>工作台</a>
+        <a href="#/compose" data-route="compose"><span class="ico">✎</span>写文章</a>
+        <a href="#/drafts" data-route="drafts"><span class="ico">▤</span>草稿与审核</a>
+        <a href="#/reviews" data-route="reviews"><span class="ico">◷</span>审核记录</a>
+        <a href="#/publish" data-route="publish"><span class="ico">↗</span>发布中心</a>
+        <div class="nav-sep">配置</div>
+        <a href="#/accounts" data-route="accounts"><span class="ico">◎</span>账号管理</a>
+        <a href="#/platforms" data-route="platforms"><span class="ico">▦</span>平台管理</a>
+        <a href="#/settings" data-route="settings"><span class="ico">⚙</span>设置</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="stage-chip" id="stageChip">审核模式加载中…</div>
+        <div class="version">v1.0.0 · 本地运行</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">工作台</h1>
+          <p id="pageSubtitle" class="subtitle"></p>
+        </div>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div id="toastRoot" class="toast-root"></div>
+  <div id="modalRoot"></div>
+
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

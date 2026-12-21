@@ -1,0 +1,13 @@
+.venv
+.workbuddy-ai
+.github
+.git
+data
+tests
+docs
+__pycache__
+*.py[cod]
+*.log
+.env
+tests/.tmpdata
+tests/shots

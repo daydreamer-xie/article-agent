@@ -1,0 +1,22 @@
+services:
+  wenlan:
+    build: .
+    image: wenlan:local
+    container_name: wenlan
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      # 数据库、设置、密钥、图片、日志都在此目录，务必持久化
+      - ./data:/app/data
+    environment:
+      # 浏览器只弹一次登录框：用户名任意，密码为下面这个 token
+      WENLAN_API_TOKEN: ${WENLAN_API_TOKEN:-change-me-before-exposing}
+      # Windows 主机 Edge 的 CDP 端点。若不使用 CDP，请在 .env 中设为空字符串
+      WENLAN_CDP_URL: ${WENLAN_CDP_URL:-http://host.docker.internal:9222}
+      # CDP 模式下浏览器通道由主机 Edge 决定，此处留空
+      WENLAN_BROWSER_CHANNEL: ""
+      WENLAN_PUBLISH_HEADLESS: "true"
+      WENLAN_LOG_LEVEL: warning
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

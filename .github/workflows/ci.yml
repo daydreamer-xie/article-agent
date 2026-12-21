@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    name: 语法与回归测试（Linux）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装依赖
+        run: pip install -r requirements.txt -r requirements-automation.txt
+      - name: 语法检查
+        run: python -m compileall -q backend launcher.py
+      - name: 第一批回归（发布正确性）
+        run: python tests/smoke_batch1.py
+      - name: 第二批回归（账号绑定与前置校验）
+        run: python tests/smoke_batch2.py
+
+  docker-build:
+    name: 镜像构建校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建镜像
+        run: docker build -t wenlan:ci .
+      - name: 校验容器内导入链
+        run: docker run --rm wenlan:ci python -c "from backend.app import app; print('import ok')"

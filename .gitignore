@@ -1,0 +1,23 @@
+# 运行时数据与用户隐私（含账号登录态、密钥、文章）
+data/
+
+# 本地环境
+.venv/
+.env
+*.log
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 测试产物
+tests/.tmpdata*/
+tests/shots/
+
+# 项目内部记忆（非交付物）
+.workbuddy-ai/
+
+# 系统文件
+.DS_Store
+Thumbs.db
